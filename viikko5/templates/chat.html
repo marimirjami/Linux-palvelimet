@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Viikko 5 – AI Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2e7d32;
+            text-align: center;
+        }
+
+        .message {
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 10px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .user {
+            background: #e3f2fd;
+            text-align: right;
+        }
+
+        .assistant {
+            background: #e8f5e9;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Oma AI-chat</h1>
+        <p style="text-align:center;">Paikallinen tekoälyavustaja – SmolLM2</p>
+
+        <div id="chat">
+            {% for item in history %}
+                <div class="message {{ item.role }}">
+                    <strong>
+                        {% if item.role == "user" %}
+                            Sinä
+                        {% else %}
+                            AI-avustaja
+                        {% endif %}
+                    </strong>
+                    <br>
+                    {{ item.content }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <form method="POST">
+            <input
+                type="text"
+                name="message"
+                placeholder="Kirjoita viestisi..."
+                required
+                autocomplete="off"
+            >
+            <button type="submit">Lähetä</button>
+        </form>
+    </div>
+</body>
+</html>
