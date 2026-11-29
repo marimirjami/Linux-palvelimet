@@ -3,26 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Viikko 5 – AI Chat</title>
+    <title> AI Chat</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background: #e8f5e9;
-            margin: 0;
-            padding: 30px;
+            font-family: sans-serif;
+            background: #09070c;
+            color: #ff69b4;
+            min-height: 100vh;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: auto;
             background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 25px 20px 120px;
+           
         }
 
-        h1 {
-            color: #2e7d32;
+        header {
+            padding: 22px;
+            text-align: center;
+            border-bottom: 1 px solid #5c1741;
+            background: #110b14;
+
+        header h1 {
+            margin: 0;
+            color: #ff69b4;
+            letter-spacing: 2px;
             text-align: center;
         }
 
@@ -59,9 +66,9 @@
 
         button {
             background: #2e7d32;
-            color: white;
+            color: 190b14;
             border: none;
-            padding: 13px 22px;
+            padding: 0px 25px;
             border-radius: 8px;
             cursor: pointer;
         }
@@ -73,8 +80,8 @@
 </head>
 <body>
     <div class="container">
-        <h1>🤖 Oma AI-chat</h1>
-        <p style="text-align:center;">Paikallinen tekoälyavustaja – SmolLM2</p>
+        <h1>🤖 AI-chat</h1>
+        <p style="text-align:center;"> AI assistant – SmolLM2</p>
 
         <div id="chat">
             {% for item in history %}
