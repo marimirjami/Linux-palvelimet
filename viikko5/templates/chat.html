@@ -2,32 +2,28 @@
 <html lang="fi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title> AI Chat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat</title>
+
     <style>
         * {
             box-sizing: border-box;
         }
-        
+
         body {
-            font-family: sans-serif;
+            margin: 0;
+            font-family: Arial, sans-serif;
             background: #09070c;
             color: #ff69b4;
             min-height: 100vh;
         }
 
-        .container {
-            max-width: 900px;
-            margin: auto;
-            padding: 25px 20px 120px;
-           
-        }
-
         header {
             padding: 22px;
             text-align: center;
-            border-bottom: 1 px solid #5c1741;
+            border-bottom: 1px solid #5c1741;
             background: #110b14;
+        }
 
         header h1 {
             margin: 0;
@@ -36,88 +32,156 @@
             letter-spacing: 2px;
         }
 
-        .message {
-            padding: 12px;
-            margin: 12px 0;
-            border-radius: 10px;
-            line-height: 1.6;
-            white-space: pre-wrap;
+        header p {
+            color: #d98ab5;
+            margin-bottom: 0;
         }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 25px 20px 120px;
+        }
+
         .messages {
             display: flex;
             flex-direction: column;
             gap: 18px;
         }
 
+        .message {
+            padding: 16px 20px;
+            border-radius: 15px;
+            max-width: 85%;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
         .user {
-            background: #e3f2fd;
-            text-align: right;
+            align-self: flex-end;
+            background: #35152d;
+            border: 1px solid #ff69b4;
+            color: #ffb6d9;
         }
 
         .assistant {
-            background: #e8f5e9;
+            align-self: flex-start;
+            background: #17121c;
             border: 1px solid #8e3470;
+            color: #ff9acb;
+        }
+
+        .label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #ff69b4;
+            margin-bottom: 7px;
+            letter-spacing: 1px;
+        }
+
+        .input-area {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px;
+            background: #110b14;
+            border-top: 1px solid #5c1741;
         }
 
         form {
+            max-width: 900px;
+            margin: auto;
             display: flex;
-            gap: 10px;
-            margin-top: 25px;
+            gap: 12px;
         }
 
-        input {
+        textarea {
             flex: 1;
-            padding: 13px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 16px;
+            resize: none;
+            min-height: 52px;
+            max-height: 140px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #a83b7b;
+            background: #1b1420;
+            color: #ffb6d9;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #ff69b4;
+            box-shadow: 0 0 8px #ff69b455;
         }
 
         button {
-            background: #2e7d32;
-            color: 190b14;
+            padding: 0 25px;
             border: none;
-            padding: 0px 25px;
-            border-radius: 8px;
+            border-radius: 12px;
+            background: #ff69b4;
+            color: #190b14;
+            font-weight: bold;
             cursor: pointer;
+            font-size: 15px;
         }
 
         button:hover {
-            background: #1b5e20;
+            background: #ff9acb;
+        }
+
+        @media (max-width: 600px) {
+            .message {
+                max-width: 95%;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            button {
+                padding: 0 15px;
+            }
         }
     </style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>🤖 AI-chat</h1>
-        <p style="text-align:center;"> AI assistant – SmolLM2</p>
 
-        <div id="chat">
-            {% for item in history %}
-                <div class="message {{ item.role }}">
-                    <strong>
-                        {% if item.role == "user" %}
-                            Sinä
-                        {% else %}
-                            AI-avustaja
-                        {% endif %}
-                    </strong>
-                    <br>
-                    {{ item.content }}
-                </div>
-            {% endfor %}
-        </div>
+<header>
+    <h1>PINK AI CHAT</h1>
+    <p>AI assistant</p>
+</header>
 
-        <form method="POST">
-            <input
-                type="text"
-                name="message"
-                placeholder="Kirjoita viestisi..."
-                required
-                autocomplete="off"
-            >
-            <button type="submit">Lähetä</button>
-        </form>
+<main class="container">
+    <div class="messages">
+        {% for item in history %}
+            <div class="message {{ item.role }}">
+                <span class="label">
+                    {% if item.role == "user" %}
+                        YOU
+                    {% else %}
+                        PINK AI
+                    {% endif %}
+                </span>
+                {{ item.content }}
+            </div>
+        {% endfor %}
     </div>
+</main>
+
+<div class="input-area">
+    <form method="POST">
+        <textarea
+            name="message"
+            placeholder="Kirjoita"
+            required
+        ></textarea>
+        <button type="submit">LÄHETÄ ➤</button>
+    </form>
+</div>
+
 </body>
 </html>
