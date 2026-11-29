@@ -62,5 +62,3 @@ def test_chat(monkeypatch):
     assert messages[0]["role"] == "user"
     assert messages[1]["role"] == "assistant"
 
-def test_intentional_failure():
-    assert False
