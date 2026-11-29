@@ -1,3 +1,5 @@
+:::writingblock_placeholder:::
+```yaml
 name: CI and CD
 
 on:
@@ -27,8 +29,8 @@ jobs:
       - name: Run tests
         working-directory: viikko5
         run: python -m pytest -v
- 
-deploy:
+
+  deploy:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -68,3 +70,5 @@ deploy:
         run: |
           ssh "$DEPLOY_USER@$DEPLOY_HOST" \
             "sudo /home/ubuntu/viikko2-python/viikko5/deploy/deploy.sh '$GITHUB_SHA'"
+```
+:::
