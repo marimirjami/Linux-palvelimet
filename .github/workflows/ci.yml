@@ -1,5 +1,4 @@
-:::writingblock_placeholder:::
-```yaml
+
 name: CI and CD
 
 on:
@@ -70,5 +69,3 @@ jobs:
         run: |
           ssh "$DEPLOY_USER@$DEPLOY_HOST" \
             "sudo /home/ubuntu/viikko2-python/viikko5/deploy/deploy.sh '$GITHUB_SHA'"
-```
-:::
