@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title> AI Chat</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+        
         body {
             font-family: sans-serif;
             background: #09070c;
@@ -15,7 +19,6 @@
         .container {
             max-width: 900px;
             margin: auto;
-            background: white;
             padding: 25px 20px 120px;
            
         }
@@ -28,17 +31,22 @@
 
         header h1 {
             margin: 0;
+            font-size: 27px;
             color: #ff69b4;
             letter-spacing: 2px;
-            text-align: center;
         }
 
         .message {
             padding: 12px;
             margin: 12px 0;
             border-radius: 10px;
-            line-height: 1.5;
+            line-height: 1.6;
             white-space: pre-wrap;
+        }
+        .messages {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
         }
 
         .user {
@@ -48,6 +56,7 @@
 
         .assistant {
             background: #e8f5e9;
+            border: 1px solid #8e3470;
         }
 
         form {
