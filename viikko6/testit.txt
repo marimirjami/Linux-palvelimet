@@ -1,0 +1,25 @@
+VIIKKO 6
+
+Docker:
+- Docker asennettu ja käynnissä
+- SearXNG Docker-kontissa
+- docker ps tarkistettu
+- docker stats tarkistettu
+
+SearXNG:
+- http://193.166.24.23/salainenhakukone/
+- Käänteinen välityspalvelin toimii Nginxillä
+
+DNS:
+- srv008.dyn.oulu.net -> 193.166.24.23
+- fip-193-166-24-23.kaj.poutavm.fi -> 193.166.24.23
+
+HTTPS:
+- https://srv008.dyn.oulu.net toimii
+- Wildcard-sertifikaatti *.dyn.oulu.net käytössä
+- TCP 443 avattu CSC Poutan Security Groupissa
+
+Virtuaalipalvelimet:
+- HTTPS: /var/www/srv008
+- HTTP: /var/www/fip
+- Molemmilla oma HTML-sisältö
