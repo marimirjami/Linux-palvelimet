@@ -1,0 +1,13 @@
+Tehtävä D
+
+Node.Js ja Nginx haavoittavuudet
+
+Node.js:ssä oli Linuxiin liittyävä haavoittuvuus, jonka avulla tavallinen käyttäjä pystyi
+tietyissä tilanteissa suorittamaan koodia korkeammilla käyttäjäoikeuksilla.
+Haavoittuvuus korjattiin Node.js:n tietoturvapäivityksissä.
+
+2. Nginx
+
+Nginxissä oli DNS-resolveriin liittyävä haavoittuvuus. Hyökkääjä pystyi tietyissä tilanteissa aiheuttamaan
+muistivirheen, joka saattoi kaataa palvelimen tai mahdollisesti koodin suorittamisen.
+Haavoittuvuus korjattiin päivittämällä Nginx uudempaan versioon.

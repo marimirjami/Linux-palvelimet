@@ -1,0 +1,13 @@
+ Tehtävä C – Kaksi aktiivisesti hyödynnettyä haavoittuvuutta
+
+1. Apache ActiveMQ
+
+Apache ActiveMQ:ssä oli haavoittuvuus, jonka avulla hyökkääjä pystyi suorittamaan komentoja
+palvelimella etänä. Ongelma liittyi viestien käsittelyssä. CISA lisäsi tämän haavoittuvuuden KEV-listalle. Haavoittuvuus korjataan päivittämällä ActiveMQ uudempaan versioon.
+
+
+2. Gitlab
+
+GitLavissa oli salasanojen palautukseen liittyvä haavoittuvuus.
+Sen avulla hyökkääjä pystyi ohjaamaan salasanan palautusviestin toiseen sähköpostiosoitteeseen ja
+mahdollisesti saamaan käyttäjätulin haltuunsa.
